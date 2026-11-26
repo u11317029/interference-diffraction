@@ -222,7 +222,7 @@
           <div class="eyebrow">高中物理・高一必修・${D.unit.periods}</div>
           <h1 class="display">光，會<em>疊加</em>嗎？</h1>
           <p class="lead">${D.unit.conclusion}</p>
-          <div class="btn-row" style="margin-top:22px"><a class="btn" href="#/lesson/1">開始第 1 節 ${arrow}</a><a class="btn ghost" href="#/assess">先看前測規劃</a></div>
+          <div class="btn-row" style="margin-top:22px"><a class="btn" href="#/lesson/1">開始第 1 節 ${arrow}</a><a class="btn ghost" href="#/test/pre">📝 先做前測</a></div>
           <div class="hero-stats"><div><b>4</b>知識節點</div><div><b>3</b>節課</div><div><b>5</b>互動模擬</div><div><b>7</b>核心題目</div></div>
         </div>
       </div>
@@ -269,6 +269,7 @@
   function lesson1() {
     return [
       stage('warm', 'START', '導入：先想一想', `
+        ${testNudge('pre', '上課前，先做前測', '花 25 分鐘看看自己的起點；不列成績，上完課再和後測比較。')}
         <div class="callout core-q"><div class="eyebrow">本節核心問題</div><p>波如何疊加？兩個波相遇時，會像兩顆球一樣相撞嗎？</p></div>
         <div class="callout bridge"><b>先備：</b>位移、振幅、週期。<b>位移</b>是某一時刻偏離平衡位置的程度；<b>振幅</b>是週期振動中的最大偏離。</div>`),
       stage('predict', 'PREDICT', '預測：兩個脈衝相遇', `
@@ -515,7 +516,8 @@
         ${Q({ id: 'L3Q5a', no: 'Q5①', title: '回看雙狹縫與單狹縫實拍：直進模型漏掉了什麼？用兩項光學觀察，論證光具有波動行為。',
           parts: [{ t: 'area', k: 'claim', label: '主張', rows: 2 }, { t: 'area', k: 'ev1', label: '證據一（寫出觀察與來源）', rows: 2 }, { t: 'area', k: 'ev2', label: '證據二（寫出觀察與來源）', rows: 2 }, { t: 'area', k: 'reason', label: '推理：比較直進模型與波動模型的解釋力', rows: 3 }, { t: 'area', k: 'limit', label: '界限：這個結論不能說明什麼？', rows: 2 }] })}
         ${Q({ id: 'L3Q5b', no: 'Q5②', title: '哪項證據改變了你的想法？', parts: [{ t: 'area', k: 'before', label: '本單元之前，我認為', rows: 2 }, { t: 'area', k: 'after', label: '現在，我認為', rows: 2 }, { t: 'area', k: 'ai', label: '若用過 AI：我採納或拒絕了哪些回饋？理由是？', rows: 2 }], btn: '提交並完成第 3 節' })}
-        <div class="btn-row"><a class="btn" href="#/wrap">前往單元統整 ${arrow}</a><button class="btn ghost" data-export="json">下載完整紀錄</button></div>`)
+        ${testNudge('quiz3', '第 3 節隨堂測驗', '10 分鐘小測，檢查本節的繞射與薄膜概念。')}
+        <div class="btn-row"><a class="btn" href="#/wrap">前往單元統整 ${arrow}</a><a class="btn ghost" href="#/test/post">📝 做後測</a><button class="btn ghost" data-export="json">下載完整紀錄</button></div>`)
     ].join('');
   }
   function bindL3(root) {
@@ -578,7 +580,7 @@
     <section class="block"><div class="wrap">
       <div class="sec-head"><div><div class="eyebrow">MYTH CHECK</div><h2 class="sec">迷思快問快答</h2></div><p>判斷每一句是對還是錯，看看你能不能說出理由。取自題目卡的常見迷思與學生語句。</p></div>
       <div class="grid">${D.mythQuiz.map((m, i) => `<div class="card myth" data-myth="${i}"><div class="s">${m.s}</div><div class="tf"><button data-a="1">對</button><button data-a="0">錯</button></div></div>`).join('')}</div>
-      <div class="btn-row" style="margin-top:30px"><a class="btn" href="#/assess">後測與評量規劃 ${arrow}</a><a class="btn ghost" href="#/extend">延伸學習</a><a class="btn ghost" href="#/record">下載我的紀錄</a></div>
+      <div class="btn-row" style="margin-top:30px"><a class="btn" href="#/test/post">📝 開始後測 ${arrow}</a><a class="btn ghost" href="#/assess">評量規劃</a><a class="btn ghost" href="#/extend">延伸學習</a><a class="btn ghost" href="#/record">下載我的紀錄</a></div>
     </div></section>`;
   function bindMyth(root) {
     $$('[data-myth]', root).forEach(c => c.addEventListener('click', e => {
@@ -593,7 +595,12 @@
   /* ---------- Assessment ---------- */
   pages.assess = () => `
     <header class="lesson-hero"><div class="wrap"><div class="eyebrow">ASSESSMENT</div><h1 class="display">評量規劃</h1><p class="lead" style="max-width:760px">前測、隨堂測驗與後測的雙向細目表。交叉格只填題號，每題依主要作答需求歸類一次。</p></div></header>
-    <section class="block"><div class="wrap">
+    <section class="block tight"><div class="wrap">
+      <div class="sec-head"><div><div class="eyebrow">TAKE A TEST</div><h2 class="sec">開始作答</h2></div><p>三份測驗的題號、層次與配分都依雙向細目表編排。題目為示範題，正式施測前請教師審訂。</p></div>
+      <div class="grid g3">${['pre', 'quiz3', 'post'].map((k, i) => testCard(k, i)).join('')}</div>
+    </div></section>
+    <section class="block" style="padding-top:20px"><div class="wrap">
+      <div class="sec-head"><div><div class="eyebrow">BLUEPRINTS</div><h2 class="sec">雙向細目表</h2></div></div>
       <div class="tabs" id="bpTabs">${D.blueprints.map((b, i) => `<button data-i="${i}" class="${i ? '' : 'on'}">${b.name}</button>`).join('')}</div>
       <div id="bpBody"></div>
       <div class="callout" style="margin-top:20px">${tag('plain', '說明')} 原始資料只有細目表；試題本身在「前測卷、隨堂測驗與教師附錄」中，未附在此資料夾，請由命題教師補上。層次依據：教育部《十二年國民基本教育課程綱要－自然科學領域》表二（第 9 頁）。</div>
@@ -738,6 +745,7 @@
       <div class="kpi" style="margin-top:18px">${[1, 2, 3].map(n => `<a class="card" href="#/lesson/${n}" style="display:flex;justify-content:space-between;align-items:center;color:var(--ink)"><div><span class="eyebrow">第 ${n} 節</span><b>${prog(n)}/${QIDS[n].length}</b><span class="small muted">題已提交</span></div><div class="ring" style="--p:${prog(n) / QIDS[n].length * 100}" data-v="${Math.round(prog(n) / QIDS[n].length * 100)}%"></div></a>`).join('')}
         <div class="card"><span class="eyebrow">操作紀錄</span><b>${d.events.length}</b><span class="small muted">筆（含模擬、提示、AI）</span></div></div>
       <div class="btn-row" style="margin-top:22px"><button class="btn" data-export="json">下載 JSON</button><button class="btn ghost" data-export="csv">下載 CSV</button><button class="btn ghost" id="clearAll" style="margin-left:auto;color:var(--teacher);border-color:var(--teacher)">清除本機紀錄</button></div>
+      ${testCompare()}
       <h3 style="margin:40px 0 14px">我的作答</h3>
       <div class="tbl-wrap"><table class="tbl"><thead><tr><th>題號</th><th>內容</th><th>提交時間</th></tr></thead><tbody>${Object.entries(d.answers).map(([id, a]) => `<tr><td class="mono">${id}</td><td class="small">${Object.entries(a).filter(([k]) => !k.startsWith('_')).map(([k, v]) => `<div><b>${k}</b>：${typeof v === 'string' && v.startsWith('data:image') ? '〔圖〕' : esc(Array.isArray(v) ? v.join('、') : v)}</div>`).join('')}</td><td class="small mono">${a._submitted ? new Date(a._submitted).toLocaleString('zh-TW') : '—'}</td></tr>`).join('') || '<tr><td colspan="3" class="muted">尚無作答。</td></tr>'}</tbody></table></div>
       ${d.flags.length ? `<div class="callout" style="margin-top:16px;background:var(--teacher-soft)"><b>請老師協助：</b>${d.flags.map(f => `${f.q}（${f.reason}）`).join('；')}</div>` : ''}
@@ -771,17 +779,98 @@
   }
 
   /* =========================================================
+     Tests（前測／隨堂／後測）
+     ========================================================= */
+  const tScore = k => { const a = Store.get('T-' + k), t = D.tests[k]; if (!a._submitted) return null;
+    let mc = 0, mcMax = 0, open = 0, openMax = 0;
+    t.items.forEach(it => { if (it.type === 'mc') { mcMax += it.pts; if (+a['q' + it.n] === it.ans) mc += it.pts; } else { openMax += it.pts; open += (a['r' + it.n] || []).length * (it.pts / it.rubric.length); } });
+    return { mc, mcMax, open, openMax, total: mc + open, max: mcMax + openMax }; };
+  function testCard(k, i) {
+    const t = D.tests[k], s = tScore(k), cols = ['var(--aqua)', 'var(--sun)', 'var(--coral)'];
+    return `<a class="card test-card reveal" href="#/test/${k}" style="--tc:${cols[i]}"><span class="tc-badge">${['BEFORE', 'LESSON 3', 'AFTER'][i]}</span><h3>${t.name}</h3><p>${t.when}・${t.time}・${t.items.length} 題／${t.items.reduce((a, b) => a + b.pts, 0)} 分</p>
+      <span class="tc-foot">${s ? `已完成・約 <b>${Math.round(s.total)}</b>／${s.max} 分` : '尚未作答'}<span class="arrow-s">${arrow}</span></span></a>`;
+  }
+  function testNudge(k, title, sub) {
+    const s = tScore(k);
+    return `<a class="test-nudge reveal" href="#/test/${k}"><span class="tn-ic">📝</span><span><b>${title}</b><br><span class="small">${s ? `已完成（約 ${Math.round(s.total)}／${s.max} 分），點這裡回看` : sub}</span></span><span class="arrow-s">${arrow}</span></a>`;
+  }
+  function testPage(k) {
+    const t = D.tests[k], a = Store.get('T-' + k), sub = !!a._submitted, bp = D.blueprints.find(b => b.id === k);
+    const showKey = sub && !t.diag;
+    const item = it => {
+      const v = a['q' + it.n], row = bp.rows[it.row][0];
+      const meta = `<span class="tag plain">${it.lv}</span><span class="tag plain">${it.pts} 分</span><span class="t-only" style="display:inline"><span class="tag teacher">${row}</span></span>`;
+      let body;
+      if (it.type === 'mc') {
+        body = `<div class="choices one">${it.opts.map((o, i) => { const cls = showKey ? (i === it.ans ? 'right' : (+v === i ? 'wrong' : '')) : ''; return `<label class="choice ${+v === i && v !== undefined ? 'on' : ''} ${cls}"><input type="radio" name="T${k}-${it.n}" value="${i}" data-tq="${it.n}" ${+v === i && v !== undefined ? 'checked' : ''} ${sub ? 'disabled' : ''}><span class="opt-l">${'ABCD'[i]}</span>${o}</label>`; }).join('')}</div>
+          ${showKey ? `<div class="explain ${+v === it.ans ? 'ok' : ''}">${+v === it.ans ? '✓ 答對了。' : `正解是 ${'ABCD'[it.ans]}。`}${it.why}</div>` : ''}
+          <div class="t-only explain">${T.teacher} 正解 ${'ABCD'[it.ans]}：${it.why}</div>`;
+      } else {
+        body = `<textarea data-tq="${it.n}" rows="4" ${sub ? 'readonly' : ''} placeholder="寫下你的回答…">${esc(a['q' + it.n])}</textarea>
+          ${sub && !t.diag ? `<div class="rubric"><b>評分重點（先自評，老師會再覆核）</b>${it.rubric.map((r, i) => `<label class="choice ${(a['r' + it.n] || []).includes(i) ? 'on' : ''}"><input type="checkbox" data-rub="${it.n}" value="${i}" ${(a['r' + it.n] || []).includes(i) ? 'checked' : ''}>${r}</label>`).join('')}</div>` : ''}
+          <div class="t-only explain">${T.teacher} 評分重點：${it.rubric.join('；')}</div>`;
+      }
+      return `<div class="q tq ${v !== undefined && v !== '' ? 'answered' : ''}" id="tq${it.n}"><div class="q-head"><span class="q-no">${it.n}</span><div><div class="q-title">${it.q}</div><div class="tags" style="margin-top:6px">${meta}</div></div></div>${body}</div>`;
+    };
+    const s = tScore(k);
+    let result = '';
+    if (s) {
+      if (t.diag) {
+        const prof = bp.rows.map((r, ri) => { const its = t.items.filter(i => i.row === ri && i.type === 'mc'); const got = its.filter(i => +a['q' + i.n] === i.ans).reduce((x, i) => x + i.pts, 0), mx = its.reduce((x, i) => x + i.pts, 0); return { name: r[0], got, mx }; }).filter(r => r.mx);
+        result = `<div class="result card"><div class="eyebrow">你的起點</div><h3>前測已完成</h3><p>前測是診斷，不公布答案。下面是各概念的起點（只計選擇題），上完三節課再做後測比較。</p>
+          <div class="prof">${prof.map(r => `<div><span>${r.name}</span><div class="bar" style="height:12px"><i style="width:${r.got / r.mx * 100}%"></i></div><span class="mono small">${r.got}/${r.mx}</span></div>`).join('')}</div>
+          <div class="btn-row" style="margin-top:16px"><a class="btn" href="#/lesson/1">開始第 1 節 ${arrow}</a><button class="btn ghost" id="retake">重新作答</button></div></div>`;
+      } else {
+        const pre = k === 'post' ? tScore('pre') : null;
+        result = `<div class="result card"><div class="eyebrow">結果</div><h3>選擇題 <span class="big-n">${s.mc}</span>／${s.mcMax} 分</h3>
+          <p>開放題共 ${s.openMax} 分：請對照下方「評分重點」自評，目前自評 <b>${+s.open.toFixed(1)}</b> 分，老師會再覆核。</p>
+          ${pre ? `<div class="vs"><div><span>前測</span><b>${Math.round(pre.total)}</b></div><div class="arrow-s">${arrow}</div><div><span>後測</span><b>${Math.round(s.total)}</b></div></div><p class="small muted">前測只計選擇題得分（開放題未自評），比較時僅供參考。</p>` : ''}
+          <div class="btn-row" style="margin-top:12px"><button class="btn ghost" id="retake">重新作答</button><a class="btn ghost" href="#/record">查看學習紀錄</a></div></div>`;
+      }
+    }
+    return `<header class="lesson-hero"><div class="wrap"><div class="eyebrow">${t.when}・${t.time}・${t.items.length} 題／${bp.total} 分</div><h1 class="display">${t.name}</h1><p class="lead" style="max-width:760px">${t.intro}</p>
+        <div class="callout" style="max-width:760px;background:var(--card)">${tag('plain', '說明')} 題號、對應學習目標、認知層次與配分依 06 雙向細目表；題目為線上教材示範題，正式施測前請命題與審題教師審訂。</div></div></header>
+      <section class="block" style="padding-top:40px"><div class="wrap test-wrap">
+        ${result}
+        <div class="flow">${t.items.map(item).join('')}</div>
+        ${sub ? '' : `<div class="test-bar"><span class="mono" id="tProg"></span><button class="btn" id="tSubmit">交卷</button></div>`}
+      </div></section>`;
+  }
+  function bindTest(root) {
+    const k = location.hash.split('/')[2], t = D.tests[k], id = 'T-' + k;
+    const prog = () => { const a = Store.get(id), n = t.items.filter(it => a['q' + it.n] !== undefined && a['q' + it.n] !== '').length; const el = $('#tProg', root); if (el) el.textContent = `已作答 ${n}／${t.items.length}`; return n; };
+    root.addEventListener('input', e => {
+      const n = e.target.dataset.tq; if (n) { Store.set(id, 'q' + n, e.target.value); e.target.closest('.tq').classList.add('answered'); if (e.target.type === 'radio') $$(`input[name="${e.target.name}"]`, root).forEach(i => i.closest('.choice').classList.toggle('on', i.checked)); prog(); }
+      const r = e.target.dataset.rub; if (r) { const vals = $$(`input[data-rub="${r}"]:checked`, root).map(i => +i.value); Store.set(id, 'r' + r, vals); e.target.closest('.choice').classList.toggle('on', e.target.checked); const y = scrollY; route(); scrollTo({ top: y, behavior: 'instant' }); }
+    });
+    const sb = $('#tSubmit', root);
+    sb && sb.addEventListener('click', () => {
+      const n = prog(); if (n < t.items.length && !confirm(`還有 ${t.items.length - n} 題沒作答，確定要交卷嗎？`)) return;
+      Store.submit(id); Store.log('test', { test: k }); route(); toast('已交卷');
+    });
+    const rt = $('#retake', root);
+    rt && rt.addEventListener('click', () => { if (!confirm('重新作答會清除這份測驗目前的答案，確定嗎？')) return; Store.d.answers[id] = {}; Store.save(); route(); });
+    prog();
+  }
+  function testCompare() {
+    const rows = ['pre', 'quiz3', 'post'].map(k => ({ k, t: D.tests[k], s: tScore(k) }));
+    return `<h3 style="margin:40px 0 14px">測驗</h3><div class="grid g3">${rows.map(r => `<a class="card" href="#/test/${r.k}" style="color:var(--ink)"><span class="eyebrow">${r.t.name}</span><b style="display:block;font-family:var(--serif);font-weight:400;font-size:30px">${r.s ? Math.round(r.s.total) + '／' + r.s.max : '—'}</b><span class="small muted">${r.s ? '選擇題 ' + r.s.mc + '／' + r.s.mcMax + '（開放題為自評）' : '尚未作答，點這裡開始'}</span></a>`).join('')}</div>`;
+  }
+
+  /* =========================================================
      Router
      ========================================================= */
   function route() {
     const hsh = location.hash.replace(/^#\/?/, '') || 'home';
     const [p, arg] = hsh.split('/');
-    const app = $('#app');
+    let app = $('#app');
     let html, after = [];
     if (p === 'lesson' && [1, 2, 3].includes(+arg)) { html = lessonPage(+arg); after = [bindAct01, bindL3]; }
+    else if (p === 'test' && D.tests[arg]) { html = testPage(arg); after = [bindTest]; }
     else if (pages[p]) { html = pages[p](); after = { assess: [bindAssess], assets: [bindAssets], teacher: [bindTeacher], record: [bindRecord], wrap: [bindMyth] }[p] || []; }
     else if (hsh.startsWith('s-')) return; // in-page anchor
     else { html = pages.home(); }
+    const fresh = app.cloneNode(false); app.replaceWith(fresh); app = fresh; // drop listeners from the previous page
     app.innerHTML = html; app.classList.remove('fade-in'); void app.offsetWidth; app.classList.add('fade-in');
     window.scrollTo({ top: 0, behavior: 'instant' });
     bindQuestions(app); bindHints(app); bindZoom(app); mountSims(app); after.forEach(f => f(app));
