@@ -895,11 +895,18 @@
   /* ---------- Global wiring ---------- */
   document.addEventListener('click', e => { const b = e.target.closest('[data-export]'); if (b) exportFile(b.dataset.export); });
   function setTeacher(on) { document.body.classList.toggle('teacher', on); try { localStorage.setItem('idw-teacher', on ? '1' : ''); } catch (e) {} }
-  function setTheme(t) { document.documentElement.dataset.theme = t; try { localStorage.setItem('idw-theme', t); } catch (e) {} }
+  const SUN = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>';
+  const MOON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+  const sysDark = () => window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const curTheme = () => document.documentElement.dataset.theme || (sysDark() ? 'dark' : 'light');
+  function paintThemeBtn() { const b = $('#themeToggle'); if (!b) return; const dark = curTheme() === 'dark'; b.innerHTML = dark ? SUN : MOON; b.setAttribute('aria-label', dark ? '切換成淺色模式' : '切換成深色模式'); b.title = b.getAttribute('aria-label'); }
+  function setTheme(t) { document.documentElement.dataset.theme = t; try { localStorage.setItem('idw-theme', t); } catch (e) {} paintThemeBtn(); }
   window.addEventListener('DOMContentLoaded', () => {
     try { setTeacher(!!localStorage.getItem('idw-teacher')); const th = localStorage.getItem('idw-theme'); if (th) setTheme(th); } catch (e) {}
     $('#teacherToggle').addEventListener('click', () => { setTeacher(!document.body.classList.contains('teacher')); toast(document.body.classList.contains('teacher') ? '已切換到教師版：顯示參考答案與教案' : '已切換到學生版'); });
-    $('#themeToggle').addEventListener('click', () => { const dark = getComputedStyle(document.documentElement).getPropertyValue('--paper').trim().startsWith('#0'); setTheme(dark ? 'light' : 'dark'); });
+    $('#themeToggle').addEventListener('click', () => { const next = curTheme() === 'dark' ? 'light' : 'dark'; setTheme(next); toast(next === 'dark' ? '已切換成深色模式' : '已切換成淺色模式'); });
+    paintThemeBtn();
+    window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', paintThemeBtn);
     $('#menuBtn').addEventListener('click', () => $('.nav').classList.toggle('open'));
     window.addEventListener('scroll', () => { const h = document.documentElement; $('.progress-line').style.width = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight) * 100) + '%'; }, { passive: true });
     window.addEventListener('hashchange', route);
