@@ -588,3 +588,50 @@ DATA.tests = {
     ]
   }
 };
+
+
+/* ---------- 實拍照片（Wikimedia Commons，作者與授權已逐一核對 07A） ---------- */
+DATA.photoPages = {
+ "第2節/真實實驗照片/光凳器材組_Waifer-X_Cuesta-College_CC-BY-2.0.jpg": "https://commons.wikimedia.org/wiki/File:Optical_Bench_educational_Kit_-_Cuesta_College.jpg",
+ "第2節/真實實驗照片/光凳實際架設_Cantons-de-lEst_CC-BY-SA-4.0.jpg": "https://commons.wikimedia.org/wiki/File:Banc_optique_-_exemple_de_montage_01.jpg",
+ "第2節/真實實驗照片/雙狹縫干涉_紅光實拍_Bryan-Tong-Minh_PD.jpg": "https://commons.wikimedia.org/wiki/File:Subwavelength_slits.JPG",
+ "第3節/真實照片/單狹縫繞射_藍光雷射_Xyqorophibian_CC-BY-SA-4.0.jpg": "https://commons.wikimedia.org/wiki/File:Blue_laser_single_slit_diffraction_photo.jpg",
+ "第3節/真實照片/一般鏡片與抗反射鏡片_Maximilian-Schoenherr_CC0.jpg": "https://commons.wikimedia.org/wiki/File:Reflective_and_anti-reflective_lens.jpg",
+ "第3節/真實照片/光凳實際架設_Cantons-de-lEst_CC-BY-SA-4.0.jpg": "https://commons.wikimedia.org/wiki/File:Banc_optique_-_exemple_de_montage_01.jpg",
+ "第3節/真實照片/光碟繞射_Hapecko_CC-BY-SA-4.0.jpg": "https://commons.wikimedia.org/wiki/File:CD_rainbow.jpg",
+ "第3節/真實照片/可調式單狹縫器_Jan-Krieger_CC-BY-SA-3.0.jpg": "https://commons.wikimedia.org/wiki/File:Xy_adjustable_optical_slit.jpg",
+ "第3節/真實照片/教科書補充/孔雀羽毛_Bernard-Spragg_CC0.jpg": "https://commons.wikimedia.org/wiki/File:Peacock_feathers._(8315379513).jpg",
+ "第3節/真實照片/教科書補充/望遠鏡繞射尖峰_ESA-Hubble_CC-BY-4.0.jpg": "https://commons.wikimedia.org/wiki/File:Starstruck_image_of_Arp_263_(potw2329a).jpg",
+ "第3節/真實照片/教科書補充/牛頓環_Ulfbastel_PD.jpg": "https://commons.wikimedia.org/wiki/File:Newton_rings.jpg",
+ "第3節/真實照片/教科書補充/藍閃蝶_Alias0591_CC-BY-2.0.jpg": "https://commons.wikimedia.org/wiki/File:Blue_Morpho_butterfly_(Morpho_peleides)_wings_open.jpg",
+ "第3節/真實照片/水面油膜_gambier20_CC-BY-2.0.jpg": "https://commons.wikimedia.org/wiki/File:Rainbow_Pollution.jpg",
+ "第3節/真實照片/肥皂泡薄膜干涉_Pksois23_CC-BY-SA-4.0.jpg": "https://commons.wikimedia.org/wiki/File:Thin_Film_Interference_Soap_Bubble.jpg",
+ "第3節/真實照片/肥皂膜薄膜干涉_Yaroslav-Ulyushin_CC-BY-4.0.jpg": "https://commons.wikimedia.org/wiki/File:%D0%98%D0%BD%D1%82%D0%B5%D1%80%D1%84%D0%B5%D1%80%D0%B5%D0%BD%D1%86%D0%B8%D1%8F_%D0%B2_%D1%82%D0%BE%D0%BD%D0%BA%D0%BE%D0%B9_%D0%BC%D1%8B%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9_%D0%BF%D0%BB%D0%B5%D0%BD%D0%BA%D0%B5.jpg"
+};
+// 07A 的衍生圖或組圖，對應到實際照片
+DATA.photoAlias = {
+  '第3節/單狹縫繞射_實拍_文件用.png': '第3節/真實照片/單狹縫繞射_藍光雷射_Xyqorophibian_CC-BY-SA-4.0.jpg'
+};
+// 本教材自製圖：本網站改以 SVG／互動模擬重新製作
+DATA.redo = {
+  '封面/封面_紙本13頁.png': { how: 'home', note: '改由首頁「水波槽」主視覺呈現' },
+  '封面/干涉與繞射_封面主視覺.png': { how: 'home', note: '改由首頁「水波槽」主視覺呈現' },
+  '第1節/水波干涉_3D關鍵畫面.png': { how: 'sim', lesson: 1, sim: 'SIM 02 水波槽', note: '改由 SIM 02 水波槽即時呈現' },
+  '第1節/繩波_兩種完全重疊比較.png': { how: 'comp', lesson: 1, note: '依 07B 腳本以 SVG 重繪' },
+  '第1節/繩波相遇前_自製題圖.png': { how: 'sim', lesson: 1, sim: 'SIM 01 繩波疊加', note: '改由 SIM 01 起始畫面呈現' },
+  '第1節/雙點波源AB點_自製題圖.png': { how: 'sim', lesson: 1, sim: 'SIM 02 水波槽', note: 'SIM 02 中的 A、B 浮標' },
+  '第2節/惠更斯原理_示意圖解說.png': { how: 'sim', lesson: 2, sim: 'SIM 03 暗房', note: '改由 SIM 03 次波模型呈現' },
+  '第2節/紙本教材用/惠更斯原理_關鍵畫面.png': { how: 'sim', lesson: 2, sim: 'SIM 03 暗房', note: '改由 SIM 03 次波模型呈現' },
+  '第2節/紙本教材用/雙狹縫_亮暗條紋_BD.png': { how: 'sim', lesson: 2, sim: 'SIM 03 暗房', note: 'SIM 03 的 B／D 點與步調錶' },
+  '第2節/紙本教材用/雙狹縫實驗架設_空間位置示意.svg.png': { how: 'setup-double', lesson: 2, note: '以 SVG 重繪（只畫器材位置）' },
+  '第2節/雙狹縫實驗架設_空間位置示意.svg': { how: 'setup-double', lesson: 2, note: '以 SVG 重繪（只畫器材位置）' },
+  '第2節/雙狹縫次波模型_自製題圖.png': { how: 'sim', lesson: 2, sim: 'SIM 03 暗房', note: '改由 SIM 03 次波模型呈現' },
+  '第2節/雙狹縫裝置_預測題圖.png': { how: 'setup-double', lesson: 2, note: '第 2 節 Q1 預測用架設圖' },
+  '第3節/單狹縫實驗架設_空間位置示意.svg': { how: 'setup-single', lesson: 3, note: '以 SVG 重繪（只畫器材位置）' },
+  '第3節/紙本教材用/單狹縫實驗架設_空間位置示意.svg.png': { how: 'setup-single', lesson: 3, note: '以 SVG 重繪（只畫器材位置）' },
+  '第3節/單狹縫繞射_理想圖樣.png': { how: 'sim', lesson: 3, sim: 'SIM 04 拉狹縫', note: '改由 SIM 04 理想圖樣呈現' },
+  '第3節/薄膜干涉_實拍與剖面.png': { how: 'sim', lesson: 3, sim: 'SIM 05 吹泡泡', note: '照片＋SIM 05 剖面模式' },
+  '第3節/雙狹縫與單狹縫_次波源分布.png': { how: 'sim', lesson: 3, sim: 'SIM 04 拉狹縫', note: 'SIM 04 並列比較的次波源' },
+  '第3節/生活中的干涉與繞射_實拍.png': { how: 'collage', lesson: 3, note: '以下列實拍照片組成' }
+};
+DATA.lifePhotos = ['第3節/真實照片/肥皂泡薄膜干涉_Pksois23_CC-BY-SA-4.0.jpg', '第3節/真實照片/水面油膜_gambier20_CC-BY-2.0.jpg', '第3節/真實照片/光碟繞射_Hapecko_CC-BY-SA-4.0.jpg', '第3節/真實照片/一般鏡片與抗反射鏡片_Maximilian-Schoenherr_CC0.jpg', '第3節/真實照片/教科書補充/牛頓環_Ulfbastel_PD.jpg', '第3節/真實照片/教科書補充/望遠鏡繞射尖峰_ESA-Hubble_CC-BY-4.0.jpg', '第3節/真實照片/教科書補充/孔雀羽毛_Bernard-Spragg_CC0.jpg', '第3節/真實照片/教科書補充/藍閃蝶_Alias0591_CC-BY-2.0.jpg'];

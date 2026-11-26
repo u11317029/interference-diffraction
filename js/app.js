@@ -145,13 +145,16 @@
       });
     });
   }
-  function photo(path, cap, kind = 'real') {
+  const photoPath = path => D.photoAlias[path] || path;
+  const photoUrl = path => encodeURI('assets/圖片與照片/' + photoPath(path));
+  function photo(path, cap, kind = 'real', note = '') {
     const a = D.assets.find(x => x.path === path) || { src: '', use: '' };
-    const src = 'assets/圖片與照片/' + path;
+    const page = D.photoPages[photoPath(path)];
+    const kindTag = kind === 'real' ? T.real : kind === 'device' ? tag('plain', '器材照片') : kind === 'ext' ? tag('plain', '延伸照片') : T.model;
     return `<figure class="photo reveal" style="margin:0"><div class="frame" data-zoom>
-        <img src="${encodeURI(src)}" alt="${esc(cap)}" loading="lazy" onerror="this.remove()">
-        <div class="ph"><b>${cap}</b>請將原教材照片放到<br><code>site/${esc(src)}</code><br>即會自動顯示</div></div>
-      <figcaption class="cap">${kind === 'real' ? T.real : kind === 'device' ? tag('plain', '器材照片') : T.model}<span>${esc(a.src)}</span></figcaption></figure>`;
+        <img src="${photoUrl(path)}" alt="${esc(cap)}" loading="lazy" onerror="this.remove()">
+        <div class="ph"><b>${cap}</b>照片載入中…</div></div>
+      <figcaption class="cap">${kindTag}<span><b>${esc(cap)}</b>　<span class="muted">${esc(a.src.replace('｜Wikimedia', ''))}</span>${page ? `　<a href="${page}" target="_blank" rel="noopener">來源 ↗</a>` : ''}</span>${note ? `<span class="small muted" style="flex-basis:100%">${note}</span>` : ''}</figcaption></figure>`;
   }
   function bindZoom(root) {
     root.addEventListener('click', e => {
@@ -314,6 +317,7 @@
         <div class="callout bridge"><b>銜接：</b>水波的「振幅增減」，在光上會變成什麼？本節把它連到<b>光的明暗</b>。</div>`),
       stage('predict', 'ACT 01・PREDICT', '活動 01　先預測（8 分鐘）', `
         <div class="card">${setupFigure('double')}</div>
+        <div class="grid g2">${photo('第2節/真實實驗照片/光凳器材組_Waifer-X_Cuesta-College_CC-BY-2.0.jpg', '光凳器材組', 'device', '實驗前器材辨認；不宣稱照片為本次實驗組。')}${photo('第2節/真實實驗照片/光凳實際架設_Cantons-de-lEst_CC-BY-SA-4.0.jpg', '光凳實際架設', 'device', '建立光源、狹縫、屏幕的空間配置概念。')}</div>
         <div class="callout">一束穩定紅色雷射光通過相近的雙狹縫，遠方屏幕會出現什麼分布？本節先作定性預測。<br><span class="muted small">雷射由教師操作，不直視、不指向他人或鏡面。</span></div>
         ${Q({ id: 'L2Q1', no: 'Q1', title: '你預測屏幕上會看到什麼？先勾選，再畫出中央與左右兩側的明暗分布，並寫出一項理由。', sub: '深色代表暗，留白代表亮。',
           parts: [{ t: 'choice', k: 'c', opts: ['主要只有兩條亮紋', '整片亮度差不多', '多條明暗相間的條紋', '其他'] }, { t: 'draw', k: 'draw', label: '我的屏幕圖樣預測' }, { t: 'area', k: 'why', label: '我這樣預測，因為', rows: 2 }],
@@ -487,7 +491,8 @@
 
   /* ---------- Lesson 3 ---------- */
   function lesson3() {
-    const cls = [['肥皂泡', '薄膜干涉'], ['水面油膜', '薄膜干涉'], ['光碟表面的彩虹色', '繞射（週期結構）'], ['抗反射鏡片', '薄膜干涉'], ['牛頓環', '薄膜干涉'], ['望遠鏡影像的繞射尖峰', '繞射（週期結構）'], ['孔雀羽毛、藍閃蝶的結構色', '可能多種機制']];
+    const P3 = '第3節/真實照片/', PX = P3 + '教科書補充/';
+    const cls = [['肥皂泡', '薄膜干涉', [P3 + '肥皂泡薄膜干涉_Pksois23_CC-BY-SA-4.0.jpg']], ['水面油膜', '薄膜干涉', [P3 + '水面油膜_gambier20_CC-BY-2.0.jpg']], ['光碟表面的彩虹色', '繞射（週期結構）', [P3 + '光碟繞射_Hapecko_CC-BY-SA-4.0.jpg']], ['抗反射鏡片', '薄膜干涉', [P3 + '一般鏡片與抗反射鏡片_Maximilian-Schoenherr_CC0.jpg']], ['牛頓環', '薄膜干涉', [PX + '牛頓環_Ulfbastel_PD.jpg']], ['望遠鏡影像的繞射尖峰', '繞射（週期結構）', [PX + '望遠鏡繞射尖峰_ESA-Hubble_CC-BY-4.0.jpg']], ['孔雀羽毛、藍閃蝶的結構色', '可能多種機制', [PX + '孔雀羽毛_Bernard-Spragg_CC0.jpg', PX + '藍閃蝶_Alias0591_CC-BY-2.0.jpg']]];
     const a = Store.get('L3CLS');
     return [
       stage('warm', 'REVISE', '修訂：回看光的 CER', `
@@ -496,6 +501,7 @@
         <div class="callout bridge"><b>銜接：</b>由<b>兩個</b>次波源，推進到縫內<b>許多</b>次波源。</div>`),
       stage('observe', 'OBSERVE', '觀察：單狹縫與雙狹縫', `
         <div class="card">${setupFigure('single')}</div>
+        <div class="grid g2">${photo('第3節/真實照片/可調式單狹縫器_Jan-Krieger_CC-BY-SA-3.0.jpg', '可調式單狹縫器', 'device', '器材辨認；照片尺度不代表課堂狹縫尺度。')}${photo('第3節/真實照片/光凳實際架設_Cantons-de-lEst_CC-BY-SA-4.0.jpg', '光凳實際架設', 'device', '單狹縫實驗的器材配置參照。')}</div>
         <div class="grid g2">${photo('第3節/真實照片/單狹縫繞射_藍光雷射_Xyqorophibian_CC-BY-SA-4.0.jpg', '單狹縫繞射・藍光雷射實拍')}${photo('第2節/真實實驗照片/雙狹縫干涉_紅光實拍_Bryan-Tong-Minh_PD.jpg', '雙狹縫干涉・紅光實拍')}</div>
         ${sim('slits')}
         ${Q({ id: 'L3Q1', no: 'Q1', title: '先比實拍，再比次波源分布：單狹縫與雙狹縫的圖樣有什麼不同？共同的原理是什麼？',
@@ -504,14 +510,15 @@
         ${hint('D5')}`),
       stage('explain', 'EXPLAIN', '解釋：單狹縫繞射', reading('N03')),
       stage('apply', 'APPLY', '生活應用：薄膜的色彩', `
-        <div class="grid g2">${photo('第3節/真實照片/肥皂膜薄膜干涉_Yaroslav-Ulyushin_CC-BY-4.0.jpg', '肥皂膜薄膜干涉')}${photo('第3節/真實照片/水面油膜_gambier20_CC-BY-2.0.jpg', '水面油膜')}</div>
+        <div class="grid g3">${photo('第3節/真實照片/肥皂膜薄膜干涉_Yaroslav-Ulyushin_CC-BY-4.0.jpg', '肥皂膜', 'real', '膜厚不均，色彩分布不同。')}${photo('第3節/真實照片/肥皂泡薄膜干涉_Pksois23_CC-BY-SA-4.0.jpg', '肥皂泡')}${photo('第3節/真實照片/水面油膜_gambier20_CC-BY-2.0.jpg', '水面油膜', 'real', '連結上下界面反射光。')}</div>
         ${sim('thinfilm')}
         ${Q({ id: 'L3Q3', no: 'Q3', title: '透明薄膜沒有彩色顏料，為什麼仍會出現彩色區帶？到達眼睛的是哪兩路光？', sub: '可複選。',
           parts: [{ t: 'multi', k: 'c', opts: ['上表面直接反射的光', '進入薄膜、由下表面反射再穿出的光', '膜中顏料發出的光', '只有折射造成的色散'] }, { t: 'area', k: 'a', label: '用干涉說明色彩的成因', rows: 3 }] })}
         <div class="q" id="L3CLS"><div class="q-head"><span class="q-no">分類</span><div><div class="q-title">生活中的干涉與繞射：這些現象屬於哪一類？</div><div class="q-sub">線上補充活動（依 07A 素材分類）。機制需個別判斷。</div></div></div>
-          <div class="table-scroll"><table class="ans-table"><tbody>${cls.map(([n, ans], i) => `<tr><td><b>${n}</b></td><td>${['薄膜干涉', '繞射（週期結構）', '可能多種機制'].map(o => `<label class="choice ${a['i' + i] === o ? 'on' : ''}" style="display:inline-flex;margin:2px"><input type="radio" name="L3CLS-i${i}" data-id="L3CLS" data-k="i${i}" value="${o}" ${a['i' + i] === o ? 'checked' : ''}>${o}</label>`).join('')}</td><td class="small" data-fb="${i}"></td></tr>`).join('')}</tbody></table></div>
-          <div class="q-actions"><button class="btn sm" id="clsCheck">對答案</button><span class="note">光碟歸入週期結構繞射，不歸為薄膜干涉。</span></div></div>
+          <div class="table-scroll"><table class="ans-table"><tbody>${cls.map(([n, ans, imgs], i) => `<tr><td class="cls-img">${imgs.map(pth => `<span data-zoom title="${esc((D.assets.find(x => x.path === pth) || {}).src || '')}"><img src="${photoUrl(pth)}" alt="${n}" loading="lazy"></span>`).join('')}</td><td><b>${n}</b></td><td>${['薄膜干涉', '繞射（週期結構）', '可能多種機制'].map(o => `<label class="choice ${a['i' + i] === o ? 'on' : ''}" style="display:inline-flex;margin:2px"><input type="radio" name="L3CLS-i${i}" data-id="L3CLS" data-k="i${i}" value="${o}" ${a['i' + i] === o ? 'checked' : ''}>${o}</label>`).join('')}</td><td class="small" data-fb="${i}"></td></tr>`).join('')}</tbody></table></div>
+          <div class="q-actions"><button class="btn sm" id="clsCheck">對答案</button><span class="note">點照片可放大。照片作者與授權見「素材」頁。</span></div></div>
         ${reading('N04')}
+        <div class="grid g2">${photo('第3節/真實照片/一般鏡片與抗反射鏡片_Maximilian-Schoenherr_CC0.jpg', '一般鏡片與抗反射鏡片', 'real', '薄膜干涉的科技應用：在設計的波長與角度範圍內降低反射。')}${photo('第3節/真實照片/教科書補充/牛頓環_Ulfbastel_PD.jpg', '牛頓環', 'ext', '與薄空氣膜的干涉有關。')}</div>
         ${coreCard('C6')}`),
       stage('argue', 'ARGUE', '統整：光的波動性', `
         ${coreCard('C7')}
@@ -651,7 +658,7 @@
       <div class="grid g2">${D.sims.map(s => `<div class="card asset"><span class="eyebrow">第 ${s.lesson} 節</span><h3>${s.file.replace('拷貝.html', '')}</h3><p>${s.use}</p><div class="lic">原檔：<span class="mono small">${s.file}</span>　${s.need}<br><a href="#/lesson/${s.lesson}">在第 ${s.lesson} 節使用 →</a></div></div>`).join('')}</div>
     </div></section>
     <section class="block tight dots"><div class="wrap">
-      <div class="sec-head"><div><div class="eyebrow">IMAGES & PHOTOS</div><h2 class="sec">圖片素材</h2></div><p>檔案位置以「圖片與照片/」為起點。照片放入 <span class="mono small">site/assets/圖片與照片/</span> 同名路徑後，各節會自動顯示。</p></div>
+      <div class="sec-head"><div><div class="eyebrow">IMAGES & PHOTOS</div><h2 class="sec">圖片素材</h2></div><p>14 張實拍照片取自 Wikimedia Commons，作者與授權已逐一核對 07A；點照片可放大，點「來源頁」可查原始檔。教材自製圖改以本網站的 SVG 或互動模擬重新製作。</p></div>
       <div class="tabs" id="assetLesson"><button data-l="all" class="on">全部</button><button data-l="0">封面</button><button data-l="1">第 1 節</button><button data-l="2">第 2 節</button><button data-l="3">第 3 節</button></div>
       <div class="tabs" id="assetKind"><button data-k="all" class="on">所有類型</button>${Object.entries(D.kindLabel).map(([k, v]) => `<button data-k="${k}">${v}</button>`).join('')}</div>
       <div class="grid g3" id="assetGrid"></div>
@@ -670,7 +677,18 @@
     let L = 'all', K = 'all';
     const grid = $('#assetGrid', root);
     const draw = () => {
-      grid.innerHTML = D.assets.filter(a => (L === 'all' || a.lesson === +L) && (K === 'all' || a.kind === K)).map(a => `<div class="card asset"><div class="tags">${tag(a.kind === 'real' ? 'real' : a.kind === 'model' ? 'model' : 'plain', D.kindLabel[a.kind])}${tag('plain', a.lesson ? '第 ' + a.lesson + ' 節' : '封面')}</div><h3 style="font-size:16.5px">${a.type}</h3><span class="path">${a.path}</span><p>${a.use}</p><div class="lic">${a.src}</div></div>`).join('') || '<p class="muted">沒有符合的素材。</p>';
+      const vis = a => {
+        const pg = D.photoPages[photoPath(a.path)];
+        if (pg) return `<div class="a-vis" data-zoom><img src="${photoUrl(a.path)}" alt="${esc(a.type)}" loading="lazy"></div>`;
+        const r = D.redo[a.path]; if (!r) return '';
+        if (r.how === 'comp') return `<div class="a-vis svg">${compFigure()}</div>`;
+        if (r.how.startsWith('setup')) return `<div class="a-vis svg">${setupFigure(r.how === 'setup-double' ? 'double' : 'single')}</div>`;
+        if (r.how === 'collage') return `<div class="a-vis collage">${D.lifePhotos.map(pth => `<img src="${photoUrl(pth)}" alt="" loading="lazy">`).join('')}</div>`;
+        if (r.how === 'home') return `<a class="a-vis redo" href="#/"><b>🌊 水波槽主視覺</b><span>${r.note}</span></a>`;
+        return `<a class="a-vis redo" href="#/lesson/${r.lesson}"><b>${r.sim}</b><span>${r.note} →</span></a>`;
+      };
+      const credit = a => { const pg = D.photoPages[photoPath(a.path)], r = D.redo[a.path]; return `${a.src}${pg ? `<br><a href="${pg}" target="_blank" rel="noopener">Wikimedia Commons 來源頁 ↗</a>` : ''}${!pg && r ? `<br><span class="muted">本網站：${r.note}</span>` : ''}`; };
+      grid.innerHTML = D.assets.filter(a => (L === 'all' || a.lesson === +L) && (K === 'all' || a.kind === K)).map(a => `<div class="card asset">${vis(a)}<div class="tags">${tag(a.kind === 'real' ? 'real' : a.kind === 'model' ? 'model' : 'plain', D.kindLabel[a.kind])}${tag('plain', a.lesson ? '第 ' + a.lesson + ' 節' : '封面')}</div><h3 style="font-size:16.5px">${a.type}</h3><span class="apath">${a.path}</span><p>${a.use}</p><div class="lic">${credit(a)}</div></div>`).join('') || '<p class="muted">沒有符合的素材。</p>';
     };
     $('#assetLesson', root).addEventListener('click', e => { if (!e.target.dataset.l) return; L = e.target.dataset.l; $$('#assetLesson button', root).forEach(b => b.classList.toggle('on', b === e.target)); draw(); });
     $('#assetKind', root).addEventListener('click', e => { if (!e.target.dataset.k) return; K = e.target.dataset.k; $$('#assetKind button', root).forEach(b => b.classList.toggle('on', b === e.target)); draw(); });

@@ -23,9 +23,28 @@
 
 06 只提供雙向細目表。線上的前測、隨堂測驗、後測是依細目表編寫的示範題：題號、對應學習目標、認知層次與配分都與細目表一致，題目內容放在 `js/data.js` 的 `DATA.tests`。正式施測前請命題與審題教師審訂或替換。
 
-## 放入照片
+## 照片
 
-原教材的實拍照片未附在設計文件中。把照片依「素材」頁列出的路徑放到 `assets/圖片與照片/` 底下（例如 `assets/圖片與照片/第2節/真實實驗照片/雙狹縫干涉_紅光實拍_Bryan-Tong-Minh_PD.jpg`），網頁就會自動顯示；沒有照片時會顯示標好檔名與授權的占位框。
+07A 列出的 14 張實拍照片已從 Wikimedia Commons 取得，放在 `assets/圖片與照片/`（路徑與 07A 一致），作者與授權都已逐一核對：
+
+| 照片 | 作者 | 授權 |
+|---|---|---|
+| 雙狹縫干涉（紅光）| Bryan Tong Minh | Public Domain |
+| 單狹縫繞射（藍光雷射）| Xyqorophibian | CC BY-SA 4.0 |
+| 光凳器材組 | Waifer X／Cuesta College | CC BY 2.0 |
+| 光凳實際架設 | Cantons-de-l'Est | CC BY-SA 4.0 |
+| 可調式單狹縫器 | Jan Krieger | CC BY-SA 3.0 |
+| 一般鏡片與抗反射鏡片 | Maximilian Schönherr | CC0 |
+| 光碟繞射 | Hapecko | CC BY-SA 4.0 |
+| 水面油膜 | gambier20 | CC BY 2.0 |
+| 肥皂泡薄膜干涉 | Pksois23 | CC BY-SA 4.0 |
+| 肥皂膜薄膜干涉 | Yaroslav Ulyushin | CC BY 4.0 |
+| 牛頓環 | Ulfbastel | Public Domain |
+| 望遠鏡繞射尖峰（Arp 263）| ESA/Hubble & NASA, J. Dalcanton, A. Filippenko | CC BY 4.0 |
+| 孔雀羽毛 | Bernard Spragg. NZ | CC0 |
+| 藍閃蝶 | Alias 0591 | CC BY 2.0 |
+
+每張照片在網站上都標有作者、授權與 Commons 來源頁連結（`assets/圖片與照片/_credits.json`）。照片已縮小為網頁尺寸（最寬 1400 px）。CC BY-SA 照片的衍生使用請沿用相同授權。07A 中標為「本教材自製」的題圖與示意圖，本網站改以 SVG 或互動模擬重新製作。
 
 ## AI 追問
 
