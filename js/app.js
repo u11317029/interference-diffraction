@@ -62,6 +62,8 @@
   }
   function gate(qid, inner, msg) {
     const open = Store.submitted(qid);
+    // 預設直接開啟；教師專區可打開「上課模式：先預測才解鎖」（依 02、03 先預測再揭圖）
+    if (!Store.d.checks.predictLock) return `<div data-gate="${qid}">${open ? '' : `<div class="gate-note">💡 建議${msg || '先完成預測並提交，再看觀察資料'}——保留自己的初稿，才能和觀察比較。</div>`}${inner}</div>`;
     return `<div class="locked" data-gate="${qid}">${open ? '' : `<div class="lock-cover"><div class="lk"><div class="lock-icon">${lockSvg}</div>${msg || '先完成預測並提交，再揭開觀察資料'}<span>保留自己的初稿，才能和觀察比較</span></div></div>`}${inner}</div>`;
   }
   function bindQuestions(root) {
@@ -78,7 +80,7 @@
       const req = q.dataset.require ? q.dataset.require.split(',') : null;
       if (req && req.some(k => { const v = Store.get(id)[k]; return !v || (Array.isArray(v) && !v.length); })) { toast(q.dataset.requireMsg || '請先完成必要欄位'); return; }
       Store.submit(id); q.classList.add('done'); toast('已提交並保存');
-      $$(`[data-gate="${id}"] .lock-cover`, root).forEach(c => { c.style.transition = 'opacity .4s'; c.style.opacity = 0; setTimeout(() => c.remove(), 400); });
+      $$(`[data-gate="${id}"] .lock-cover, [data-gate="${id}"] .gate-note`, root).forEach(c => { c.style.transition = 'opacity .4s'; c.style.opacity = 0; setTimeout(() => c.remove(), 400); });
     });
     $$('.draw', root).forEach(initDraw);
   }
@@ -719,7 +721,8 @@
     <section class="block"><div class="wrap">
       <div class="grid g2">
         <div><h3 style="margin-bottom:14px">附件與交付</h3><div class="tbl-wrap"><table class="tbl"><thead><tr><th>附件／素材</th><th>用途</th><th>來源授權</th></tr></thead><tbody>${D.attachments.map(a => `<tr><td>${a.name}</td><td>${a.use}</td><td>${a.src}</td></tr>`).join('')}</tbody></table></div></div>
-        <div><h3 style="margin-bottom:14px">課前交付檢核</h3><div class="card">${D.delivery.map((x, i) => `<label class="choice ${Store.d.checks['d' + i] ? 'on' : ''}" style="margin-bottom:8px"><input type="checkbox" data-check="d${i}" ${Store.d.checks['d' + i] ? 'checked' : ''}>${x}</label>`).join('')}</div></div>
+        <div><h3 style="margin-bottom:14px">上課模式</h3><div class="card" style="margin-bottom:18px"><label class="choice ${Store.d.checks.predictLock ? 'on' : ''}"><input type="checkbox" data-check="predictLock" ${Store.d.checks.predictLock ? 'checked' : ''}>先預測才解鎖：學生提交預測前，實拍與模擬先蓋住</label><p class="small muted" style="margin:10px 0 0">依 02 教案與 03 學習單「先預測、再揭圖」。預設關閉：模擬與實拍直接可看，只顯示提醒。此設定存在這台裝置的瀏覽器。</p></div>
+        <h3 style="margin-bottom:14px">課前交付檢核</h3><div class="card">${D.delivery.map((x, i) => `<label class="choice ${Store.d.checks['d' + i] ? 'on' : ''}" style="margin-bottom:8px"><input type="checkbox" data-check="d${i}" ${Store.d.checks['d' + i] ? 'checked' : ''}>${x}</label>`).join('')}</div></div>
       </div>
     </div></section>`;
   function bindTeacher(root) {

@@ -883,3 +883,5 @@ footer.site b { color: var(--vanilla) !important; }
 .vs { display: flex; align-items: center; gap: 16px; margin: 10px 0; }
 .vs div { text-align: center; } .vs span { display: block; font-size: 12px; } .vs b { font-family: var(--serif); font-weight: 400; font-size: 36px; }
 @media (max-width: 640px) { .prof > div { grid-template-columns: 1fr 80px 40px; } }
+
+.gate-note { margin-bottom: 14px; padding: 10px 16px; border-radius: 16px; background: var(--vanilla); color: var(--navy); border: 2px dashed var(--mustard); font-size: 14.5px; transition: opacity .4s; }
